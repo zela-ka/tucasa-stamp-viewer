@@ -26,6 +26,7 @@ export type Database = {
           new_values: Json | null
           old_values: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_email?: string | null
@@ -60,6 +61,7 @@ export type Database = {
           updated_at: string
           zone_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -97,6 +99,7 @@ export type Database = {
           union_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -136,6 +139,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           branch_id: string
           created_at?: string
@@ -179,6 +183,7 @@ export type Database = {
           phone: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -203,6 +208,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -231,6 +237,7 @@ export type Database = {
           user_id: string
           year_of_study: number | null
         }
+        ComputedFields: never
         Insert: {
           academic_completed_at?: string | null
           branch_id?: string | null
@@ -277,6 +284,7 @@ export type Database = {
           permission_id: string
           role_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           permission_id: string
@@ -310,6 +318,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -327,6 +336,7 @@ export type Database = {
           created_at: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           phone: string
@@ -345,6 +355,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -370,6 +381,7 @@ export type Database = {
           role_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hierarchy_level: Database["public"]["Enums"]["hierarchy_level"]
@@ -405,6 +417,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           conference_id: string
           created_at?: string
