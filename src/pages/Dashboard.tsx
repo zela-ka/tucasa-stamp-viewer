@@ -15,7 +15,7 @@ import { toUpperName } from '@/lib/utils';
 import { GlassPanel, GlassOverlay, GlassButton } from '@/components/glass';
 import {
   Users, ShieldCheck, FileText, Network, UserCircle,
-  Camera, Shield, Pencil, Mountain,
+  Camera, Shield, Pencil, Mountain, MessageSquare,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -37,12 +37,13 @@ interface MyMembership {
   union_name?: string;
 }
 
-const ALL_MODULES: Array<{ to: string; title: string; desc: string; Icon: LucideIcon; accent: string; unionOnly?: boolean; external?: boolean }> = [
+const ALL_MODULES: Array<{ to: string; title: string; desc: string; Icon: LucideIcon; accent: string; unionOnly?: boolean; superOnly?: boolean; external?: boolean }> = [
   { to: '/members',    title: 'Members',    desc: 'Tazama waumini kwa hierarkia yako.', Icon: Users,       accent: 'from-church-blue to-church-blue-light' },
   { to: '/leadership', title: 'Leadership', desc: 'Viongozi wa ngazi yako.',            Icon: ShieldCheck, accent: 'from-gold to-gold-light' },
   { to: '/reports',    title: 'Reports',    desc: 'Ripoti za ngazi yako.',              Icon: FileText,    accent: 'from-emerald to-emerald' },
   { to: '/hierarchy',  title: 'Hierarchy',  desc: 'Union, Conferences, Zones na Branches.', Icon: Network, accent: 'from-bronze to-gold', unionOnly: true },
-  { to: 'https://screenshot-to-spark-9018.lovable.app', title: 'Summit', desc: 'Fungua mfumo wa Summit.', Icon: Mountain, accent: 'from-church-blue to-gold', external: true },
+  { to: '/summit', title: 'Summit', desc: 'Jisajili na simamia Summit.', Icon: Mountain, accent: 'from-church-blue to-gold' },
+  { to: '/messages', title: 'Ujumbe', desc: 'Tuma SMS kwa Union au Conference.', Icon: MessageSquare, accent: 'from-church-blue to-gold', superOnly: true },
 ];
 
 const FIELD_LABELS: Record<string, string> = {
@@ -78,8 +79,9 @@ export default function Dashboard() {
   const hasAnyLeadership = userRoles.length > 0 || isSuperAdmin;
   // Plain members can only see the Leadership module (to know their leaders).
   const visibleModules = ALL_MODULES.filter(m => {
+    if (m.superOnly && !isSuperAdmin) return false;
     if (m.unionOnly && !hasAnyLeadership) return false;
-    if (isPlainMember && m.to !== '/leadership' && m.to !== '/reports') return false;
+    if (isPlainMember && m.to !== '/leadership' && m.to !== '/reports' && m.to !== '/summit') return false;
     return true;
   });
 

@@ -331,6 +331,149 @@ export type Database = {
         }
         Relationships: []
       }
+      sms_campaigns: {
+        Row: {
+          actor_id: string
+          created_at: string
+          id: string
+          message: string
+          target_id: string
+          target_level: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          created_at?: string
+          id?: string
+          message: string
+          target_id: string
+          target_level: string
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          id?: string
+          message?: string
+          target_id?: string
+          target_level?: string
+        }
+        Relationships: []
+      }
+      sms_deliveries: {
+        Row: {
+          campaign_id: string
+          detail: string | null
+          id: string
+          phone: string
+          sender_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          campaign_id: string
+          detail?: string | null
+          id?: string
+          phone: string
+          sender_id: string
+          status?: string
+        }
+        Update: {
+          campaign_id?: string
+          detail?: string | null
+          id?: string
+          phone?: string
+          sender_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sms_deliveries_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "sms_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      summit_registrations: {
+        Row: {
+          branch_id: string | null
+          created_at: string
+          full_name: string | null
+          id: string
+          phone: string | null
+          summit_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          branch_id?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          summit_id: string
+          user_id: string
+        }
+        Update: {
+          branch_id?: string | null
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          summit_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "summit_registrations_summit_id_fkey"
+            columns: ["summit_id"]
+            isOneToOne: false
+            referencedRelation: "summits"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      summits: {
+        Row: {
+          capacity: number | null
+          created_at: string
+          description: string
+          end_date: string | null
+          fee: number
+          id: string
+          is_open: boolean
+          location: string
+          start_date: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: number | null
+          created_at?: string
+          description?: string
+          end_date?: string | null
+          fee?: number
+          id?: string
+          is_open?: boolean
+          location?: string
+          start_date: string
+          title: string
+        }
+        Update: {
+          capacity?: number | null
+          created_at?: string
+          description?: string
+          end_date?: string | null
+          fee?: number
+          id?: string
+          is_open?: boolean
+          location?: string
+          start_date?: string
+          title?: string
+        }
+        Relationships: []
+      }
       super_admin_phones: {
         Row: {
           created_at: string
@@ -344,6 +487,19 @@ export type Database = {
         Update: {
           created_at?: string
           phone?: string
+        }
+        Relationships: []
+      }
+      tims_admins: {
+        Row: {
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          user_id: string
+        }
+        Update: {
+          user_id?: string
         }
         Relationships: []
       }
@@ -450,6 +606,16 @@ export type Database = {
     }
     Functions: {
       is_super_admin: { Args: { _uid: string }; Returns: boolean }
+      is_tims_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      register_for_summit: { Args: { event_id: string }; Returns: string }
+      summit_counts: {
+        Args: { event_ids: string[] }
+        Returns: {
+          registered: boolean
+          summit_id: string
+          total: number
+        }[]
+      }
     }
     Enums: {
       hierarchy_level: "union" | "conference" | "zone" | "branch"

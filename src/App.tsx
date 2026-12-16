@@ -15,6 +15,8 @@ import Hierarchy from "./pages/Hierarchy";
 import Reports from "./pages/Reports";
 import AuditLogs from "./pages/AuditLogs";
 import NotFound from "./pages/NotFound";
+import Summit from "./pages/Summit";
+import Messages from "./pages/Messages";
 
 const queryClient = new QueryClient();
 
@@ -64,6 +66,8 @@ function AnimatedRoutes() {
         <Route path="/hierarchy" element={<ProtectedRoute><Hierarchy /></ProtectedRoute>} />
         <Route path="/reports" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
         <Route path="/audit-logs" element={<ProtectedRoute><AuditLogs /></ProtectedRoute>} />
+        <Route path="/summit" element={<ProtectedRoute><Summit /></ProtectedRoute>} />
+        <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </PageTransition>

@@ -1,5 +1,5 @@
 import {
-  LayoutDashboard, Users, UserCog, LogOut, Network, BarChart3, ScrollText
+  LayoutDashboard, Users, UserCog, LogOut, Network, BarChart3, ScrollText, Mountain, MessageSquare
 } from "lucide-react";
 
 import { NavLink } from "@/components/NavLink";
@@ -16,11 +16,13 @@ import { toUpperName } from "@/lib/utils";
 export function AppSidebar() {
   const { state, setOpenMobile } = useSidebar();
   const collapsed = state === "collapsed";
-  const { signOut, isUnionLeader, hasPermission, highestLevel, profile } = useAuth();
+  const { signOut, isUnionLeader, hasPermission, highestLevel, profile, isSuperAdmin } = useAuth();
   const location = useLocation();
 
   const mainItems = [
     { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
+    { title: "Summit", url: "/summit", icon: Mountain },
+    { title: "Ujumbe", url: "/messages", icon: MessageSquare, show: isSuperAdmin },
     { title: "Members", url: "/members", icon: Users, show: hasPermission('view_members') },
     { title: "Leadership", url: "/leadership", icon: UserCog, show: hasPermission('manage_leaders') || hasPermission('view_members') },
     { title: "Reports", url: "/reports", icon: BarChart3, show: hasPermission('view_members') },

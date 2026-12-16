@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797424537188,
+      "tag": "0000_tims_summit_and_group_sms",
+      "breakpoints": true
+    }
+  ]
+}
