@@ -22,7 +22,7 @@ export function AppSidebar() {
   const mainItems = [
     { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
     { title: "Summit", url: "/summit", icon: Mountain },
-    { title: "Ujumbe", url: "/messages", icon: MessageSquare, show: isSuperAdmin },
+    { title: "Messages", url: "/messages", icon: MessageSquare, show: isSuperAdmin },
     { title: "Members", url: "/members", icon: Users, show: hasPermission('view_members') },
     { title: "Leadership", url: "/leadership", icon: UserCog, show: hasPermission('manage_leaders') || hasPermission('view_members') },
     { title: "Reports", url: "/reports", icon: BarChart3, show: hasPermission('view_members') },

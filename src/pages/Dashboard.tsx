@@ -42,8 +42,8 @@ const ALL_MODULES: Array<{ to: string; title: string; desc: string; Icon: Lucide
   { to: '/leadership', title: 'Leadership', desc: 'Viongozi wa ngazi yako.',            Icon: ShieldCheck, accent: 'from-gold to-gold-light' },
   { to: '/reports',    title: 'Reports',    desc: 'Ripoti za ngazi yako.',              Icon: FileText,    accent: 'from-emerald to-emerald' },
   { to: '/hierarchy',  title: 'Hierarchy',  desc: 'Union, Conferences, Zones na Branches.', Icon: Network, accent: 'from-bronze to-gold', unionOnly: true },
-  { to: '/summit', title: 'Summit', desc: 'Jisajili na simamia Summit.', Icon: Mountain, accent: 'from-church-blue to-gold' },
-  { to: '/messages', title: 'Ujumbe', desc: 'Tuma SMS kwa Union au Conference.', Icon: MessageSquare, accent: 'from-church-blue to-gold', superOnly: true },
+  { to: '/summit', title: 'Summit', desc: 'Register and manage Summit.', Icon: Mountain, accent: 'from-church-blue to-gold' },
+  { to: '/messages', title: 'Messages', desc: 'Send SMS to a Union or Conference.', Icon: MessageSquare, accent: 'from-church-blue to-gold', superOnly: true },
 ];
 
 const FIELD_LABELS: Record<string, string> = {
