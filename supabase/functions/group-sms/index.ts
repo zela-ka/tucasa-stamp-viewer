@@ -2,6 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
 import { normalizeSmsPhone, smsSender } from '../_shared/sms-routing.ts';
+import { legacyUnknownDetail, smsResult, unknownDetail } from './result.ts';
 const schema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('preview'), level: z.enum(['union','conference']), target: z.string().uuid() }),
   z.object({ action: z.literal('create'), level: z.enum(['union','conference']), target: z.string().uuid(), message: z.string().trim().min(1).max(1000) }),
@@ -29,6 +30,14 @@ Deno.serve(async req => {
       for(const campaign of campaigns){
         campaign.counts={};
         for(const status of ['pending','sending','accepted','failed']) { const {count,error}=await db.from('sms_deliveries').select('id',{count:'exact',head:true}).eq('campaign_id',campaign.id).eq('status',status); if(error) throw error; campaign.counts[status]=count; }
+        const countDetail=async(detail: string)=> { const {count,error}=await db.from('sms_deliveries').select('id',{count:'exact',head:true}).eq('campaign_id',campaign.id).eq('status','failed').eq('detail',detail); if(error) throw error; return count || 0; };
+        const unknown=await countDetail(legacyUnknownDetail);
+        campaign.counts.failed-=unknown;
+        campaign.counts.sending+=unknown;
+        const credits=await countDetail('Not enough credits');
+        campaign.issues=[];
+        if(credits) campaign.issues.push(`${credits} messages rejected: insufficient NextSMS balance. Top up your NextSMS account before sending again.`);
+        if(campaign.counts.sending) campaign.issues.push(`${campaign.counts.sending} messages have no confirmed outcome. Check NextSMS delivery reports before sending them again.`);
       }
       return json({campaigns});
     }
@@ -54,23 +63,26 @@ Deno.serve(async req => {
       return json({campaign:campaign.id,total:phones.size});
     }
     const campaign=await checked(db.from('sms_campaigns').select('message').eq('id',input.campaign).single());
-    const pending=await checked(db.from('sms_deliveries').select('id,phone,sender_id').eq('campaign_id',input.campaign).eq('status','pending').order('id').limit(25));
+    const pending=await checked(db.from('sms_deliveries').select('id,phone,sender_id').eq('campaign_id',input.campaign).eq('status','pending').order('id').limit(5));
     const username=Deno.env.get('NEXTSMS_USERNAME'),password=Deno.env.get('NEXTSMS_PASSWORD');
     if(!username||!password) return json({error:'Huduma ya SMS haijakamilika'},503);
-    for(let i=0;i<pending.length;i+=5) await Promise.all(pending.slice(i,i+5).map(async(row:any)=>{
+    let insufficientCredits=false;
+    for(const row of pending) {
       const claim=await checked(db.from('sms_deliveries').update({status:'sending'}).eq('id',row.id).eq('status','pending').select('id'));
-      if(!claim.length) return;
-      let status='failed',detail='Haijathibitishwa';
+      if(!claim.length) continue;
+      let status='sending',detail=unknownDetail;
       try {
         const res=await fetch('https://messaging-service.co.tz/api/sms/v1/text/single',{method:'POST',headers:{Authorization:`Basic ${btoa(`${username}:${password}`)}`,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({from:row.sender_id,to:row.phone,text:campaign.message}),signal:AbortSignal.timeout(15000)});
-        const body=await res.json(); const message=body.messages?.[0]; const group=message?.status?.groupId;
-        if(res.ok&&message?.messageId&&[1,3].includes(group)) {status='accepted';detail='NextSMS imepokea; kufika kwa simu bado hakujathibitishwa';}
-        else detail=message?.status?.description||'NextSMS haijathibitisha ujumbe';
-      } catch {detail='Jibu halijapatikana; hatujarudia ili kuzuia ujumbe maradufu';}
+        const result=smsResult(res.ok,await res.json());
+        status=result.status; detail=result.insufficientCredits?'Not enough credits':result.detail;
+        insufficientCredits=result.insufficientCredits;
+      } catch {detail=unknownDetail;}
       await checked(db.from('sms_deliveries').update({status,detail}).eq('id',row.id));
-    }));
+      if(insufficientCredits) break;
+    }
     const {count,error}=await db.from('sms_deliveries').select('id',{count:'exact',head:true}).eq('campaign_id',input.campaign).eq('status','pending');
     if(error) throw error;
+    if(insufficientCredits) return json({remaining:count,error:'NextSMS balance is insufficient. Sending stopped. Top up your NextSMS account before continuing.'});
     return json({remaining:count});
   } catch { return json({error:'Imeshindikana. Angalia historia kabla ya kujaribu tena.'},500); }
 });
