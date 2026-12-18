@@ -395,32 +395,77 @@ export type Database = {
           },
         ]
       }
+      summit_approval_notifications: {
+        Row: {
+          created_at: string
+          detail: string | null
+          registration_id: string
+          sender_id: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          detail?: string | null
+          registration_id: string
+          sender_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          detail?: string | null
+          registration_id?: string
+          sender_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "summit_approval_notifications_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: true
+            referencedRelation: "summit_registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       summit_registrations: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           branch_id: string | null
           created_at: string
           full_name: string | null
           id: string
           phone: string | null
+          status: string
           summit_id: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           branch_id?: string | null
           created_at?: string
           full_name?: string | null
           id?: string
           phone?: string | null
+          status?: string
           summit_id: string
           user_id: string
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           branch_id?: string | null
           created_at?: string
           full_name?: string | null
           id?: string
           phone?: string | null
+          status?: string
           summit_id?: string
           user_id?: string
         }
@@ -436,6 +481,7 @@ export type Database = {
       }
       summits: {
         Row: {
+          background_image_url: string | null
           capacity: number | null
           created_at: string
           description: string
@@ -445,10 +491,12 @@ export type Database = {
           is_open: boolean
           location: string
           start_date: string
+          template_json: Json | null
           title: string
         }
         ComputedFields: never
         Insert: {
+          background_image_url?: string | null
           capacity?: number | null
           created_at?: string
           description?: string
@@ -458,9 +506,11 @@ export type Database = {
           is_open?: boolean
           location?: string
           start_date: string
+          template_json?: Json | null
           title: string
         }
         Update: {
+          background_image_url?: string | null
           capacity?: number | null
           created_at?: string
           description?: string
@@ -470,6 +520,7 @@ export type Database = {
           is_open?: boolean
           location?: string
           start_date?: string
+          template_json?: Json | null
           title?: string
         }
         Relationships: []
@@ -605,6 +656,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_summit_registration: {
+        Args: { registration_id: string }
+        Returns: string
+      }
+      get_summit_ticket: { Args: { registration_id: string }; Returns: Json }
       is_super_admin: { Args: { _uid: string }; Returns: boolean }
       is_tims_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       register_for_summit: { Args: { event_id: string }; Returns: string }

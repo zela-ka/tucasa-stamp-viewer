@@ -1,4 +1,9 @@
 # Current work
+- [ ] Summit approval: all registrations start pending; Admin approval required before ticket access.
+- [ ] Editable Summit templates: private image uploads, movable text/logo layers, saved designs and participant tickets.
+- [ ] Approval SMS through NextSMS with a durable single-send claim and visible outcome; no real test SMS.
+- [ ] AI extraction/cleaning waits on permission to use Lovable AI.
+- [ ] Check approval access, template editing, ticket downloads and compilation.
 - [x] Diagnosed group SMS: 59 insufficient-balance rejections, 54 unknown outcomes. Deployed clear history warnings and stop-on-credit-rejection; 12 tests and signed-in history checks passed without sending SMS.
 - [ ] Actual SMS delivery waits on NextSMS balance top-up and review of its delivery reports; no automatic retry of the 54 unknown outcomes.
 - [x] Summit inside TIMS: create, edit, close/open, name-confirmed delete, capacity-safe registration, participant list and CSV export.
